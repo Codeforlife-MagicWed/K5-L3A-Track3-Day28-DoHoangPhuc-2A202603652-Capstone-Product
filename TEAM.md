@@ -1,11 +1,11 @@
 # Thành viên và phân công · Day 28 Track 3
 
-- Tên nhóm:
-- Mã nhóm (ghi giống hệt trong `TEAM.txt`):
+- Tên nhóm: DoHoangPhuc
+- Mã nhóm (ghi giống hệt trong `TEAM.txt`): 2A202603652
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Đỗ Hoàng Phúc | 202603652 | P1 | Hợp đồng, đo trọn chuỗi, quy lỗi, sửa B1–B5, cổng sẵn sàng & hồ sơ |
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |

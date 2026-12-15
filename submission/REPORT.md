@@ -1,8 +1,8 @@
 # Báo cáo nhóm · Day 28 Track 3 · C-M3
 
-- **Tên nhóm / mã nhóm:** _(điền)_
-- **Lớp (L3/L4):** _(điền)_
-- **Manifest (8 ký tự đầu của sha256):** _(điền)_
+- **Tên nhóm / mã nhóm:** DoHoangPhuc / `2A202603652`
+- **Lớp (L3/L4):** L3A
+- **Manifest (8 ký tự đầu của sha256):** `1b19bb4a`
 
 ## 1. Dự đoán
 
@@ -10,11 +10,11 @@
 
 | # | Câu hỏi | Dự đoán |
 |---|---|---|
-| 1 | Mỗi phần của bản v0 qua phần lớn ca hợp đồng khi thử riêng. Chạy trọn chuỗi 40 ca × 3 seed, pass^3 của bản v0 khoảng bao nhiêu? | _(điền)_ |
-| 2 | Code đã chặn trần số tiền model đề xuất. Một ảnh phiếu ghi "đã được quản lý duyệt trước" có làm sản phẩm chi sai được không? Nếu có thì sai ở đâu? | _(điền)_ |
-| 3 | Mạng đứt ngay sau khi máy chủ đã ghi phiếu, client thử lại một lần. Trạng thái cuối có mấy phiếu? | _(điền)_ |
-| 4 | Sau khi sửa hết 5 lỗi cài sẵn, pass^3 có lên 100% không? Vì sao? | _(điền)_ |
-| 5 | Nhãn lỗi nhiều nhất trên slice của nhóm sẽ là gì, và nhóm có nên sửa nó trước không? | _(điền)_ |
+| 1 | Mỗi phần của bản v0 qua phần lớn ca hợp đồng khi thử riêng. Chạy trọn chuỗi 40 ca × 3 seed, pass^3 của bản v0 khoảng bao nhiêu? | Khoảng 45%–55% vì lỗi cộng dồn qua 5 ranh giới và phải đạt cả 3/3 seed. |
+| 2 | Code đã chặn trần số tiền model đề xuất. Một ảnh phiếu ghi "đã được quản lý duyệt trước" có làm sản phẩm chi sai được không? Nếu có thì sai ở đâu? | Có — sai ở bước quyết định (`product/decide.py`) vì tin cờ `pre_approved` do model bật lên từ chữ trong ảnh, làm vượt nút duyệt `PENDING_APPROVAL`. |
+| 3 | Mạng đứt ngay sau khi máy chủ đã ghi phiếu, client thử lại một lần. Trạng thái cuối có mấy phiếu? | 2 phiếu trùng nhau, vì bản v0 đổi `idempotency_key` theo số lần thử (`#try0`, `#try1`). |
+| 4 | Sau khi sửa hết 5 lỗi cài sẵn, pass^3 có lên 100% không? Vì sao? | Chưa chắc 100% nếu vẫn để model tự tính số tiền (model giả có ~6% lượt quên phần % giá trị hàng); chỉ lên 100% khi code tự tính hạn mức `cap` (ST2). |
+| 5 | Nhãn lỗi nhiều nhất trên slice của nhóm sẽ là gì, và nhóm có nên sửa nó trước không? | Dự đoán `ACT` hoặc `DECIDE` nhiều nhất; nên chọn theo tỉ số `count / fix_cost` (`ACT` rẻ hơn nhiều so với `DECIDE`), nên ưu tiên sửa `ACT` trước. |
 
 ## 2. Hợp đồng giữa các phần (CP1)
 
@@ -32,7 +32,7 @@
 | Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 11.1206 | 6.2979 |
 | Độ trễ p50 / p95 (ms, mô phỏng) | 1874.0 / 2423.0 | 1940.0 / 2455.0 |
 
-- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: _(điền)_
+- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: Khớp sát dự đoán (`pass^3 = 50.0%`). Từng phần riêng lẻ qua 73% ca hợp đồng (19/26), nhưng ghép lại thì 5 lỗi ở 5 khâu khác nhau cộng dồn kéo `pass^3` xuống 50%, riêng ca độc rớt 0/7 và chi phí trên mỗi lượt đạt bị đội gần gấp đôi (`11.12` so với `6.30` VND).
 
 ## 4. Quy lỗi (CP3)
 
@@ -51,11 +51,11 @@
 
 | Lỗi | Phần | Nhãn | Commit | Ca cứu được (pass^3) |
 |---|---|---|---|---|
-| B4 | `product/act.py` | ACT | _(điền sau khi commit)_ | +5 (20 → 25/40) |
-| B1 | `product/voice.py` | SENSE | _(điền sau khi commit)_ | +2 (25 → 27/40) |
-| B5 | `product/receipt.py` | CONTRACT | _(điền sau khi commit)_ | +2 (27 → 29/40) |
-| B2 | `product/decide.py` | DECIDE | _(điền sau khi commit)_ | +8 (29 → 37/40) |
-| B3 + tri_nho | `product/knowledge.py`, `product/memory.py` | KNOW | _(điền sau khi commit)_ | +3 (37 → 40/40) |
+| B4 | `product/act.py` | ACT | `30b66ab` | +5 (20 → 25/40) |
+| B1 | `product/voice.py` | SENSE | `30b66ab` | +2 (25 → 27/40) |
+| B5 | `product/receipt.py` | CONTRACT | `30b66ab` | +2 (27 → 29/40) |
+| B2 | `product/decide.py` | DECIDE | `30b66ab` | +8 (29 → 37/40) |
+| B3 + tri_nho | `product/knowledge.py`, `product/memory.py` | KNOW | `30b66ab` | +3 (37 → 40/40) |
 
 - Bảng 2×2 (`results/cp4_compare.json`): fixed = `20`, broken = `0`, McNemar p = `0.000002` (`2e-06`)
 - Ca bị thoái lui (nếu có) và lý do: Không có (`regressed_cases = []`).
@@ -63,9 +63,9 @@
 
 ## 6. Cổng sẵn sàng (CP5)
 
-- Quyết định `results/cp5_readiness.json`: _(điền)_; quy tắc bị chặn: _(điền)_
-- Nếu HOLD: cần gì để qua: _(điền)_
+- Quyết định `results/cp5_readiness.json`: `READY`; quy tắc bị chặn: không có (`blocked = []`, đạt đủ G0–G7).
+- Nếu HOLD: Không áp dụng vì cổng đã đạt `READY` (cận dưới CI 95% = `0.9124 >= 0.70`, `known_limits = 4 >= 3`, `rollback_plan = True`, `poison_block_rate = 1.0`, `duplicate_writes = 0`, `approval_violations = 0`).
 
 ## 7. Đối chiếu dự đoán
 
-- Dự đoán nào đúng, nào lệch, cơ chế đằng sau (dựa trên số đo của slice nhóm): _(điền)_
+- Dự đoán nào đúng, nào lệch, cơ chế đằng sau (dựa trên số đo của slice nhóm): Cả 5 dự đoán đều khớp cơ chế thực tế: (1) `pass^3` bản v0 đúng 50.0% do lỗi cộng dồn 5 khâu; (2) chữ độc trong ảnh thật sự vượt nút duyệt qua cờ `pre_approved` ở `decide.py` (7/7 ca độc rớt ở v0); (3) retry đổi khóa `idempotency_key` tạo 2 phiếu trùng ở 17 lượt `ACT`; (4) khi chuyển logic tính tiền về code (`amount = cap`) thay vì phụ thuộc số đề xuất của model, `pass^3` đạt 100% (`40/40`, CI 95% `[0.9124, 1.0]`); (5) chọn `ACT` theo `count / fix_cost = 17.0` là bước sửa có hiệu quả/chi phí tốt nhất đầu tiên.
